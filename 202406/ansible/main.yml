@@ -1,0 +1,35 @@
+---
+#tasks file for 2do_parcial
+- debug:
+    msg: "Iniciando copias "
+
+        
+- name: "Crear directorios"
+  file:
+    path: "/tmp/2do_parcial/{{ item }}"
+    state: directory
+    mode: '0775'
+    recurse: yes
+  with_items:
+      - "alumno"
+      - "equipo"
+  
+- name: "Agrego archivo desde template"
+  template:
+    src: template_01.j2
+    dest: /tmp/2do_parcial/alumno/datos_alumno.txt
+
+        
+- name: "Agrego archivo desde template2"
+  template:
+    src: template_02.j2
+    dest: /tmp/2do_parcial/equipo/datos_equipo.txt
+
+- name: "add NOPASSWD en sudores"
+  become: yes
+  lineinfile:
+    path: /etc/sudoers
+    state: present
+    line: "%2PSupervisores ALL=(ALL) NOPASSWD: ALL"
+    validate: 'visudo -cf %s'
+
